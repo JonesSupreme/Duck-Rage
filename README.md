@@ -1,4 +1,4 @@
-# 🦆 Survival of the Last Duck
+# 🦆 Duck Rage - Survival of the Last Duck
 
 > *"Who's facilitating the next retro?"*
 > Silence. Everyone suddenly finds their shoes very interesting.
