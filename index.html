@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Survival of the last duck</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,50 +76,50 @@ textarea:disabled{opacity:.6}
 
 <header class="band top">
   <h1>Survival of the last duck</h1>
-  <p>Skriv op til 15 deltagere, vælg kampens længde, og se hvilken and der står tilbage, når støvet har lagt sig.</p>
+  <p>Enter up to 15 players, pick how long the battle lasts, and see which duck is still standing when the dust settles.</p>
 </header>
 
 <main class="band game">
   <section>
     <div class="wrap">
-      <canvas id="arena" aria-label="Arenaen med ænderne"></canvas>
+      <canvas id="arena" aria-label="The arena with the ducks"></canvas>
       <ol class="feed" id="feed" aria-live="polite"></ol>
-      <div class="hud"><span class="pill" id="aliveTxt">8 ænder</span><span class="pill" id="timeTxt">1:00</span></div>
+      <div class="hud"><span class="pill" id="aliveTxt">8 ducks</span><span class="pill" id="timeTxt">1:00</span></div>
     </div>
     <div class="bar">
-      <button class="go" id="start">Til kamp!</button>
-      <div class="seg" id="durs" role="group" aria-label="Kampens længde">
-        <span>Varighed</span>
-        <button data-d="30" aria-pressed="false">30 sek</button>
+      <button class="go" id="start">To battle!</button>
+      <div class="seg" id="durs" role="group" aria-label="Battle length">
+        <span>Duration</span>
+        <button data-d="30" aria-pressed="false">30 sec</button>
         <button data-d="60" aria-pressed="true">1 min</button>
-        <button data-d="90" aria-pressed="false">1,5 min</button>
+        <button data-d="90" aria-pressed="false">1.5 min</button>
         <button data-d="120" aria-pressed="false">2 min</button>
       </div>
-      <button id="stop" hidden>Stop kampen</button>
+      <button id="stop" hidden>Stop battle</button>
     </div>
     <div class="win" id="win" hidden>
-      <h2 id="winName">Vinder</h2>
+      <h2 id="winName">Winner</h2>
       <p id="winMeta"></p>
       <div class="podium" id="podium"></div>
       <div class="row" style="justify-content:flex-start;margin:0">
-        <button class="go" id="again">Omkamp</button>
-        <button id="edit">Ret deltagere</button>
+        <button class="go" id="again">Rematch</button>
+        <button id="edit">Edit players</button>
       </div>
     </div>
   </section>
 
   <aside class="side">
     <div class="panel">
-      <label for="names">Deltagere, én pr. linje</label>
+      <label for="names">Players, one per line</label>
       <textarea id="names" rows="11" spellcheck="false"></textarea>
-      <div class="row"><span class="count" id="count">8 / 15</span><button id="sample">Standardnavne</button></div>
+      <div class="row"><span class="count" id="count">8 / 15</span><button id="sample">Default names</button></div>
       <p class="err" id="err"></p>
     </div>
     <div class="panel">
-      <h2>Stilling</h2>
+      <h2>Standings</h2>
       <ol class="board" id="board"></ol>
     </div>
-    <p class="rules"><b>Sådan virker det:</b> hver and får sit eget kostume og et tilfældigt våben (sværd, trefork, kølle eller skjold). Brødkrummer på sandet heler. Efter halv tid lukker arenaen sig, og i de sidste 30 % er der kun 3 ænder tilbage. En tilfældig af de sidste ænder forvandler sig til en kæmpe muskuløs Rambo-and med krigsmaling, som er hurtigere og næsten dobbelt så stor, men ikke sikker på at vinde. Kampen slutter præcis når uret rammer 0: da falder den næstsidste and, og kun én står tilbage. Rækkefølgen trækkes tilfældigt ved start, så alle har samme chance.</p>
+    <p class="rules"><b>How it works:</b> every duck gets its own costume and a random weapon (sword, trident, club or shield). Bread crumbs on the sand heal. After half time the arena starts to close in, and in the last 30% only 3 ducks are left. One random survivor transforms into a huge, muscular Rambo duck with war paint. It is faster and almost twice as big, but not guaranteed to win. The battle ends exactly when the clock hits 0: the second-to-last duck falls and only one is left standing. The order is drawn at random at the start, so everyone has the same chance.</p>
   </aside>
 </main>
 
@@ -130,16 +130,16 @@ const cv=$('#arena'),ctx=cv.getContext('2d');
 const WW=1000,WH=640,CX=500,CY=345,RX=410,RY=238,TAU=Math.PI*2,MAXN=15;
 const SAMPLE=['Kenneth','Jesper','Michael','Morten','Jørgen','Jonas','Anna','Jonathan','Christian','Frederik','Peter'];
 const COSTUMES=[
- {id:'gladiator',n:'Gladiator',c:'#c8281e'},{id:'kejser',n:'Kejser',c:'#7a2f9e'},{id:'viking',n:'Viking',c:'#8d99a6'},
- {id:'ridder',n:'Ridder',c:'#c3ccd4'},{id:'pirat',n:'Pirat',c:'#262626'},{id:'ninja',n:'Ninja',c:'#3a3a48'},
- {id:'cowboy',n:'Cowboy',c:'#8b5a2b'},{id:'kok',n:'Kok',c:'#f4f1ea'},{id:'troldmand',n:'Troldmand',c:'#2b4bb5'},
- {id:'konge',n:'Konge',c:'#e8b13a'},{id:'astronaut',n:'Astronaut',c:'#7fd0f0'},{id:'bokser',n:'Bokser',c:'#e0301e'},
- {id:'farao',n:'Farao',c:'#1f5fa8'},{id:'brandmand',n:'Brandmand',c:'#ff6a1a'},{id:'rocker',n:'Rocker',c:'#ff3fa4'}];
+ {id:'gladiator',n:'Gladiator',c:'#c8281e'},{id:'kejser',n:'Emperor',c:'#7a2f9e'},{id:'viking',n:'Viking',c:'#8d99a6'},
+ {id:'ridder',n:'Knight',c:'#c3ccd4'},{id:'pirat',n:'Pirate',c:'#262626'},{id:'ninja',n:'Ninja',c:'#3a3a48'},
+ {id:'cowboy',n:'Cowboy',c:'#8b5a2b'},{id:'kok',n:'Chef',c:'#f4f1ea'},{id:'troldmand',n:'Wizard',c:'#2b4bb5'},
+ {id:'konge',n:'King',c:'#e8b13a'},{id:'astronaut',n:'Astronaut',c:'#7fd0f0'},{id:'bokser',n:'Boxer',c:'#e0301e'},
+ {id:'farao',n:'Pharaoh',c:'#1f5fa8'},{id:'brandmand',n:'Firefighter',c:'#ff6a1a'},{id:'rocker',n:'Rocker',c:'#ff3fa4'}];
 const WEAPONS=[
- {id:'svaerd',n:'Sværd',dmg:12,rng:6,cd:.9,spd:1,kb:1,arm:1},
- {id:'trefork',n:'Trefork',dmg:10,rng:20,cd:1,spd:.95,kb:1,arm:1},
- {id:'koelle',n:'Kølle',dmg:16,rng:4,cd:1.35,spd:.92,kb:2.2,arm:1},
- {id:'skjold',n:'Skjold',dmg:9.5,rng:8,cd:.85,spd:.95,kb:1,arm:.7}];
+ {id:'svaerd',n:'Sword',dmg:12,rng:6,cd:.9,spd:1,kb:1,arm:1},
+ {id:'trefork',n:'Trident',dmg:10,rng:20,cd:1,spd:.95,kb:1,arm:1},
+ {id:'koelle',n:'Club',dmg:16,rng:4,cd:1.35,spd:.92,kb:2.2,arm:1},
+ {id:'skjold',n:'Shield',dmg:9.5,rng:8,cd:.85,spd:.95,kb:1,arm:.7}];
 const BODIES=['#fbfaf4','#f6d64a','#fbfaf4','#a8774e','#f6d64a','#e4e0d6'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -154,7 +154,7 @@ function readNames(){return ta.value.split('\n').map(s=>s.trim()).filter(Boolean
 function setupDucks(){
   const names=readNames();const n=names.length;
   $('#count').textContent=n+' / '+MAXN;$('#count').classList.toggle('bad',n>MAXN||n<2);
-  $('#err').textContent=n>MAXN?'Højst 15 deltagere. Fjern '+(n-MAXN)+' navn'+(n-MAXN>1?'e':'')+'.':n<2?'Der skal mindst 2 ænder til en kamp.':'';
+  $('#err').textContent=n>MAXN?'At most 15 players. Remove '+(n-MAXN)+' name'+(n-MAXN>1?'s':'')+'.':n<2?'A battle needs at least 2 ducks.':'';
   $('#start').disabled=n<2||n>MAXN;$('#start').hidden=false;
   const list=names.slice(0,MAXN);const cos=shuffle(COSTUMES.slice());
   const seen={};
@@ -197,7 +197,7 @@ function plan(){
 }
 function goRambo(){ramboDone=true;const c=alive();if(c.length<2)return;
   const R=c[Math.random()*c.length|0];R.rambo=true;R.spd*=1.25;R.flash=.6;shake=.6;
-  say(R.x,R.y-R.r*2.6,'RAMBO-AND!','#ff5a3a',true);puff(R.x,R.y,18,'#fff3d6');feathers(R.x,R.y,12,'#6f7f3a');
+  say(R.x,R.y-R.r*2.6,'RAMBO DUCK!','#ff5a3a',true);puff(R.x,R.y,18,'#fff3d6');feathers(R.x,R.y,12,'#6f7f3a');
   feed.unshift({rb:R.name});feed=feed.slice(0,4);renderFeed();renderBoard()}
 const planHp=d=>d.dieAt===Infinity?100-62*T/DUR:Math.max(0,100*Math.pow(Math.max(0,1-T/d.dieAt),.75));
 const alive=()=>ducks.filter(d=>!d.dead);
@@ -212,19 +212,19 @@ function puff(x,y,n,c){for(let i=0;i<n;i++){const a=Math.random()*TAU,s=rnd(40,1
 function feathers(x,y,n,c){for(let i=0;i<n;i++){const a=Math.random()*TAU,s=rnd(40,220);parts.push({k:'f',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-80,rot:Math.random()*TAU,vr:rnd(-6,6),life:rnd(1.2,2.2),m:2.2,c})}}
 function hit(a,b){
   a.cd=a.w.cd*rnd(.85,1.15)*Math.max(.7,Math.min(1.6,DUR/60));a.swing=1;
-  if(Math.random()<.12){say(b.x,b.y-b.r*2,'Undveg!','#fff');return}
+  if(Math.random()<.12){say(b.x,b.y-b.r*2,'Dodged!','#fff');return}
   const mult=Math.max(.1,Math.min(3,(b.hp-planHp(b))/15+1));
   let dmg=a.w.dmg*rnd(.75,1.25)*b.w.arm*mult;const crit=Math.random()<.1&&mult>.8;if(crit)dmg*=2;
   dmg=Math.min(dmg,Math.max(0,b.hp-3));
   b.hp-=dmg;b.flash=.15;b.last=a;
   const L=dist(a,b)||1,nx=(b.x-a.x)/L,ny=(b.y-a.y)/L;b.vx+=nx*150*a.w.kb;b.vy+=ny*150*a.w.kb;
-  if(dmg<2){if(Math.random()<.25)say(b.x,b.y-b.r*1.9,'Parerer!','#fff')}else say(b.x,b.y-b.r*1.9,Math.round(dmg)+(crit?'!':''),crit?'#ffcf4a':'#fff',crit);
+  if(dmg<2){if(Math.random()<.25)say(b.x,b.y-b.r*1.9,'Parried!','#fff')}else say(b.x,b.y-b.r*1.9,Math.round(dmg)+(crit?'!':''),crit?'#ffcf4a':'#fff',crit);
   puff(b.x+rnd(-6,6),b.y-b.r*.3,crit?8:4,'#fff3d6');
 }
 function finalBlow(v){
   const k=v.killer&&!v.killer.dead?v.killer:alive().filter(x=>x!==v).reduce((m,x)=>dist(v,x)<dist(v,m)?x:m);
   k.swing=1;k.cd=.6;if(Math.abs(v.x-k.x)>3)k.f=v.x>k.x?1:-1;
-  say(v.x,v.y-v.r*1.9,v.rambo?'Rambo er faldet!':'K.O.!','#ffcf4a',true);puff(v.x,v.y-v.r*.3,10,'#fff3d6');
+  say(v.x,v.y-v.r*1.9,v.rambo?'Rambo has fallen!':'K.O.!','#ffcf4a',true);puff(v.x,v.y-v.r*.3,10,'#fff3d6');
   kill(v,k);
 }
 function kill(b,a,judged){
@@ -439,9 +439,9 @@ function render(dt){
   for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);const fs=t.big?30:20;ctx.font='800 '+fs+'px Figtree,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2a1418';ctx.strokeText(t.t,t.x,t.y);ctx.fillStyle=t.c;ctx.fillText(t.t,t.x,t.y)}
   ctx.globalAlpha=1;
   for(const d of live)if(d!==winner||overT<.2)label(d);
-  if(phase==='idle')bigText('Klar til kamp',CY+12,54,'#fff3d6');
-  if(phase==='count'){const n=Math.ceil(cdT-.2);bigText(n>0?String(n):'KÆMP!',CY+34,n>0?120:96,n>0?'#fff3d6':'#ffcf4a')}
-  if(phase==='over'&&winner&&overT>.6){bigText('Den sidste and',CY-RY*.62,46,'#ffcf4a');bigText(winner.name,CY+RY*.72,40,'#fff3d6')}
+  if(phase==='idle')bigText('Ready to fight',CY+12,54,'#fff3d6');
+  if(phase==='count'){const n=Math.ceil(cdT-.2);bigText(n>0?String(n):'FIGHT!',CY+34,n>0?120:96,n>0?'#fff3d6':'#ffcf4a')}
+  if(phase==='over'&&winner&&overT>.6){bigText('The last duck',CY-RY*.62,46,'#ffcf4a');bigText(winner.name,CY+RY*.72,40,'#fff3d6')}
 }
 function tickFx(dt){
   shake=Math.max(0,shake-dt);
@@ -451,20 +451,20 @@ function tickFx(dt){
 }
 
 /* ---------- ui ---------- */
-function renderFeed(){$('#feed').innerHTML=feed.map(f=>f.rb?'<li><b>'+esc(f.rb)+'</b> forvandlede sig til en Rambo-and!</li>':f.j?'<li>Kejseren dømmer <b>'+esc(f.j)+'</b> ude</li>':'<li><b>'+esc(f.a)+'</b> besejrede '+esc(f.b)+'</li>').join('')}
+function renderFeed(){$('#feed').innerHTML=feed.map(f=>f.rb?'<li><b>'+esc(f.rb)+'</b> turned into a Rambo duck!</li>':f.j?'<li>The emperor rules <b>'+esc(f.j)+'</b> out</li>':'<li><b>'+esc(f.a)+'</b> defeated '+esc(f.b)+'</li>').join('')}
 function renderBoard(){
   const order=ducks.slice().sort((a,b)=>(a.dead-b.dead)||(a.dead?a.place-b.place:(phase==='idle'?0:b.hp-a.hp)));
   $('#board').innerHTML=order.map(d=>'<li class="'+(d===winner?'win':d.dead?'dead':'')+'"><span class="sw" style="background:'+d.cos.c+'"></span>'+
-    '<span class="nm">'+(d.dead||d===winner?'#'+d.place+' ':'')+esc(d.name)+'</span><span class="k">'+(phase==='idle'?'':d.kills+(d.kills===1?' sejr':' sejre'))+'</span>'+
-    '<span class="meta">'+(d.rambo?'Rambo-and, tidl. ':'')+esc(d.cos.n)+' med '+esc(d.w.n.toLowerCase())+'</span><span class="hp"><i style="width:'+Math.max(0,d.hp)+'%"></i></span></li>').join('');
+    '<span class="nm">'+(d.dead||d===winner?'#'+d.place+' ':'')+esc(d.name)+'</span><span class="k">'+(phase==='idle'?'':d.kills+(d.kills===1?' kill':' kills'))+'</span>'+
+    '<span class="meta">'+(d.rambo?'Rambo duck, ex-':'')+esc(d.rambo?d.cos.n.toLowerCase():d.cos.n)+' with '+esc(d.w.n.toLowerCase())+'</span><span class="hp"><i style="width:'+Math.max(0,d.hp)+'%"></i></span></li>').join('');
 }
-function hud(){const al=alive().length;$('#aliveTxt').textContent=al+(al===1?' and':' ænder');
+function hud(){const al=alive().length;$('#aliveTxt').textContent=al+(al===1?' duck':' ducks');
   const left=phase==='idle'?DUR:DUR-T;$('#timeTxt').textContent=fmt(left);$('#timeTxt').classList.toggle('warn',phase==='fight'&&left<=10)}
 function showWin(){if(!winner||phase!=='over')return;
-  $('#winName').textContent=winner.name+' vinder!';
-  $('#winMeta').textContent=(winner.rambo?'Rambo-and, tidl. '+winner.cos.n.toLowerCase():winner.cos.n)+' med '+winner.w.n.toLowerCase()+'. '+winner.kills+(winner.kills===1?' sejr':' sejre')+', '+Math.max(1,Math.round(winner.hp))+' liv tilbage, kampen varede '+fmt(Math.min(T,DUR))+'.';
+  $('#winName').textContent=winner.name+' wins!';
+  $('#winMeta').textContent=(winner.rambo?'Rambo duck, ex-'+winner.cos.n.toLowerCase():winner.cos.n)+' with '+winner.w.n.toLowerCase()+'. '+winner.kills+(winner.kills===1?' kill':' kills')+', '+Math.max(1,Math.round(winner.hp))+' health left, the battle lasted '+fmt(Math.min(T,DUR))+'.';
   const pod=ducks.filter(d=>d.place===2||d.place===3).sort((a,b)=>a.place-b.place);
-  $('#podium').innerHTML=pod.map(d=>'<span>'+d.place+'. plads: '+esc(d.name)+'</span>').join('');
+  $('#podium').innerHTML=pod.map(d=>'<span>'+['','1st','2nd','3rd'][d.place]+' place: '+esc(d.name)+'</span>').join('');
   $('#win').hidden=false;$('#start').hidden=false;renderBoard()}
 
 let last=performance.now();

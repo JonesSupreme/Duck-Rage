@@ -11,7 +11,7 @@ Stop the awkward staring contest. Throw your whole team into a Roman colosseum, 
 
 1. Type the names of your teammates, one per line (2 to 15).
 2. Pick how long the battle lasts: 30 sec, 1 min, 1.5 min or 2 min.
-3. Hit **Til kamp!** ("To battle!", the game speaks Danish) and watch the feathers fly.
+3. Hit **To battle!** and watch the feathers fly.
 4. When the timer hits 0:00, exactly one duck is left. Congratulations, you're running the retro.
 
 ## Features
