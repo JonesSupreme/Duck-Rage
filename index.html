@@ -119,7 +119,7 @@ textarea:disabled{opacity:.6}
       <h2>Stilling</h2>
       <ol class="board" id="board"></ol>
     </div>
-    <p class="rules"><b>Sådan virker det:</b> hver and får sit eget kostume og et tilfældigt våben (sværd, trefork, kølle eller skjold). Brødkrummer på sandet heler. Efter halv tid lukker arenaen sig, og i de sidste 30 % er der kun 3 ænder tilbage. En tilfældig af de sidste ænder forvandler sig til en muskuløs Rambo-and, som er hurtigere og større, men ikke sikker på at vinde. Kampen slutter præcis når uret rammer 0: da falder den næstsidste and, og kun én står tilbage. Rækkefølgen trækkes tilfældigt ved start, så alle har samme chance.</p>
+    <p class="rules"><b>Sådan virker det:</b> hver and får sit eget kostume og et tilfældigt våben (sværd, trefork, kølle eller skjold). Brødkrummer på sandet heler. Efter halv tid lukker arenaen sig, og i de sidste 30 % er der kun 3 ænder tilbage. En tilfældig af de sidste ænder forvandler sig til en kæmpe muskuløs Rambo-and med krigsmaling, som er hurtigere og næsten dobbelt så stor, men ikke sikker på at vinde. Kampen slutter præcis når uret rammer 0: da falder den næstsidste and, og kun én står tilbage. Rækkefølgen trækkes tilfældigt ved start, så alle har samme chance.</p>
   </aside>
 </main>
 
@@ -243,7 +243,7 @@ function step(dt){
       const rb=c.find(x=>x.rambo);v.killer=rb&&Math.random()<.7?rb:c.reduce((m,x)=>dist(v,x)<dist(v,m)?x:m);v.killer.hunt=v;v.killer.tg=v;v.tg=v.killer}}
   if(!ramboDone&&T>=ramboAt)goRambo();
   const al=alive();
-  for(const d of al)if(d.rambo&&d.r<d.r0*1.45)d.r=Math.min(d.r0*1.45,d.r+d.r0*.8*dt);
+  for(const d of al)if(d.rambo&&d.r<d.r0*1.9)d.r=Math.min(d.r0*1.9,d.r+d.r0*1.4*dt);
   arenaF=p<.5?1:1-.55*(p-.5)/.5;
   crumbT-=dt;if(crumbT<=0){crumbT=rnd(5,9);if(crumbs.length<2&&al.length>2&&p<.6){const a=Math.random()*TAU,f=Math.sqrt(Math.random())*.7*arenaF;crumbs.push({x:CX+Math.cos(a)*RX*f,y:CY+Math.sin(a)*RY*f})}}
   for(const d of al){
@@ -363,21 +363,37 @@ function weapon(d,r){const id=d.w.id,ang=-.9+d.swing*1.6;
   if(id==='koelle'){line(0,0,r*1.0,0,'#7a4c22',r*.16);E(r*1.1,0,r*.3,r*.22,'#6a3f1a');for(const s of[-1,1])C(r*1.15,s*r*.2,r*.06,'#d9d2c3')}
   if(id==='skjold'){line(-r*.2,0,r*1.1,0,'#8a6a3a',r*.07);poly([r*1.1,-r*.1,r*1.4,0,r*1.1,r*.1],'#cfd6dc')}
   ctx.restore();
-  if(id==='skjold'){C(r*.35,r*.3,r*.42,d.cos.c);ctx.lineWidth=r*.08;ctx.strokeStyle='#e8b13a';ctx.stroke();C(r*.35,r*.3,r*.1,'#e8b13a')}
+  if(id==='skjold'&&!d.rambo){C(r*.35,r*.3,r*.42,d.cos.c);ctx.lineWidth=r*.08;ctx.strokeStyle='#e8b13a';ctx.stroke();C(r*.35,r*.3,r*.1,'#e8b13a')}
 }
 function muscles(d,r){
-  ctx.strokeStyle='rgba(60,30,10,.35)';ctx.lineWidth=r*.04;
-  ctx.beginPath();ctx.arc(r*.2,r*.05,r*.28,.3,2.6);ctx.stroke();ctx.beginPath();ctx.arc(-r*.25,r*.05,r*.28,.5,2.8);ctx.stroke();
-  line(-r*.6,-r*.3,r*.5,r*.78,'#4a3520',r*.17);for(let i=1;i<6;i++){const t=i/6;C(-r*.6+t*r*1.1,-r*.3+t*r*1.08,r*.05,'#e8b13a')}
-  E(-r*.05,r*.35,r*.48,r*.3,d.body,-.35);E(r*.25,r*.05,r*.3,r*.26,d.body);
-  ctx.beginPath();ctx.ellipse(-r*.05,r*.35,r*.48,r*.3,-.35,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(r*.25,r*.05,r*.3,r*.26,0,0,TAU);ctx.stroke();
+  const ol='rgba(60,30,10,.65)',hl='rgba(255,255,255,.35)';
+  const M=(x,y,a,b,rot=0)=>{ctx.beginPath();ctx.ellipse(x,y,a,b,rot,0,TAU);ctx.fillStyle=d.body;ctx.fill();ctx.strokeStyle=ol;ctx.lineWidth=r*.035;ctx.stroke()};
+  const flex=Math.sin(d.ph*.6)*.06;
+  // raised flexing back arm
+  M(-r*.45,-r*.2,r*.22,r*.3,.6);M(-r*.78,-r*.45,r*.36,r*.26,-.5+flex);M(-r*.82,-r*.86,r*.17,r*.3,.15);C(-r*.84,-r*1.12,r*.19,d.body);
+  ctx.strokeStyle=ol;ctx.stroke();E(-r*.86,-r*.52,r*.14,r*.06,hl,-.5);
+  // traps and broad chest
+  M(r*.2,-r*.12,r*.72,r*.42,-.1);
+  M(r*.18,r*.02,r*.3,r*.24,.1);M(r*.62,r*.04,r*.28,r*.23,-.1);E(r*.15,-r*.05,r*.14,r*.06,hl);E(r*.6,-r*.03,r*.12,r*.05,hl);
+  // six-pack
+  for(let i=0;i<3;i++)for(let j=0;j<2;j++){ctx.beginPath();ctx.roundRect?ctx.roundRect(r*(.2+j*.2),r*(.3+i*.15),r*.17,r*.12,r*.05):ctx.rect(r*(.2+j*.2),r*(.3+i*.15),r*.17,r*.12);ctx.fillStyle=d.body;ctx.fill();ctx.strokeStyle=ol;ctx.lineWidth=r*.03;ctx.stroke()}
+  // bandolier
+  line(-r*.55,-r*.35,r*.55,r*.8,'#4a3520',r*.15);for(let i=1;i<7;i++){const t=i/7;C(-r*.55+t*r*1.1,-r*.35+t*r*1.15,r*.045,'#e8b13a')}
+  // huge front bicep and forearm
+  M(-r*.1,r*.42,r*.6,r*.36,-.35+flex);M(r*.42,r*.55,r*.3,r*.2,.2);
+  E(-r*.2,r*.3,r*.26,r*.09,hl,-.35);
+  ctx.beginPath();ctx.moveTo(-r*.42,r*.5);ctx.quadraticCurveTo(-r*.15,r*.36,r*.12,r*.52);ctx.strokeStyle='rgba(90,40,20,.4)';ctx.lineWidth=r*.025;ctx.stroke();
 }
 function bandana(d,r){const hx=r*.55,hy=-r*.55,hr=r*.5;
   line(hx-hr*.98,hy-hr*.35,hx+hr*.98,hy-hr*.55,'#d4261c',hr*.32);
   const w=Math.sin(d.ph*.8)*hr*.2;
   ctx.beginPath();ctx.moveTo(hx-hr*.9,hy-hr*.4);ctx.quadraticCurveTo(hx-hr*1.5,hy-hr*.6+w,hx-hr*2.2,hy-hr*.15+w);ctx.strokeStyle='#d4261c';ctx.lineWidth=hr*.18;ctx.lineCap='round';ctx.stroke();
   ctx.beginPath();ctx.moveTo(hx-hr*.9,hy-hr*.35);ctx.quadraticCurveTo(hx-hr*1.4,hy+hr*.1-w,hx-hr*2.0,hy+hr*.35-w);ctx.stroke();
-  if(!d.dead)line(hx+hr*.15,hy-hr*.35,hx+hr*.65,hy-hr*.1,'#111',hr*.12);
+  // war paint: two dark stripes under the eye and one across the forehead
+  line(hx-hr*.05,hy+hr*.12,hx+hr*.6,hy+hr*.02,'#1a1a1a',hr*.13);
+  line(hx-hr*.1,hy+hr*.38,hx+hr*.55,hy+hr*.28,'#2f4a1e',hr*.13);
+  line(hx-hr*.55,hy-hr*.05,hx-hr*.2,hy+hr*.45,'#1a1a1a',hr*.11);
+  if(!d.dead)line(hx+hr*.15,hy-hr*.35,hx+hr*.65,hy-hr*.1,'#111',hr*.14);
 }
 function drawDuck(d,big=1){
   const r=d.r*big;ctx.save();ctx.translate(d.x,d.y);
@@ -417,12 +433,12 @@ function render(dt){
   for(const d of ducks)if(d.dead&&d!==winner){d.dt+=dt;drawDuck(d)}
   const live=ducks.filter(d=>!d.dead).sort((a,b)=>a.y-b.y);
   for(const d of live)drawDuck(d,d===winner?1+Math.min(1,overT)*1.3:1);
-  for(const d of live)if(d!==winner||overT<.2)label(d);
   for(const p of parts){ctx.globalAlpha=Math.max(0,Math.min(1,p.life/p.m*2));
     if(p.k==='f'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);E(0,0,7,2.6,p.c);line(-6,0,6,0,'rgba(0,0,0,.15)',.8);ctx.restore()}else C(p.x,p.y,4+(1-p.life/p.m)*8,p.c)}
   ctx.globalAlpha=1;
   for(const t of texts){ctx.globalAlpha=Math.min(1,t.life*2);const fs=t.big?30:20;ctx.font='800 '+fs+'px Figtree,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#2a1418';ctx.strokeText(t.t,t.x,t.y);ctx.fillStyle=t.c;ctx.fillText(t.t,t.x,t.y)}
   ctx.globalAlpha=1;
+  for(const d of live)if(d!==winner||overT<.2)label(d);
   if(phase==='idle')bigText('Klar til kamp',CY+12,54,'#fff3d6');
   if(phase==='count'){const n=Math.ceil(cdT-.2);bigText(n>0?String(n):'KÆMP!',CY+34,n>0?120:96,n>0?'#fff3d6':'#ffcf4a')}
   if(phase==='over'&&winner&&overT>.6){bigText('Den sidste and',CY-RY*.62,46,'#ffcf4a');bigText(winner.name,CY+RY*.72,40,'#fff3d6')}
